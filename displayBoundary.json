@@ -1,0 +1,206 @@
+{
+  "displayBoundary": {
+    "width_px": 1920,
+    "height_px": 1080
+  },
+  "box01": {
+    "length_mm": 40,
+    "breadth_mm": 40,
+    "height_mm": 92
+  },
+  "box02": {
+    "length_mm": 55,
+    "breadth_mm": 55,
+    "height_mm": 90
+  },
+  "box03": {
+    "length_mm": 50,
+    "breadth_mm": 30,
+    "height_mm": 75
+  },
+  "box04": {
+    "length_mm": 113,
+    "breadth_mm": 20,
+    "height_mm": 90
+  },
+  "box05": {
+    "length_mm": 140,
+    "breadth_mm": 50,
+    "height_mm": 93
+  },
+  "box06": {
+    "length_mm": 40,
+    "breadth_mm": 40,
+    "height_mm": 70
+  },
+  "box07": {
+    "length_mm": 29,
+    "breadth_mm": 29,
+    "height_mm": 62
+  },
+  "box08": {
+    "length_mm": 68,
+    "breadth_mm": 30,
+    "height_mm": 108
+  },
+  "box09": {
+    "length_mm": 33,
+    "breadth_mm": 33,
+    "height_mm": 65
+  },
+  "box10": {
+    "length_mm": 40,
+    "breadth_mm": 40,
+    "height_mm": 92
+  },
+  "box11": {
+    "length_mm": 150,
+    "breadth_mm": 22,
+    "height_mm": 50
+  },
+  "box12": {
+    "length_mm": 150,
+    "breadth_mm": 22,
+    "height_mm": 50
+  },
+  "box13": {
+    "length_mm": 150,
+    "breadth_mm": 22,
+    "height_mm": 50
+  },
+  "box14": {
+    "length_mm": 150,
+    "breadth_mm": 17,
+    "height_mm": 79
+  },
+  "box15": {
+    "length_mm": 150,
+    "breadth_mm": 22,
+    "height_mm": 50
+  },
+  "box16": {
+    "length_mm": 33.0,
+    "breadth_mm": 33.0,
+    "height_mm": 65.0
+  },
+  "box17": {
+    "length_mm": 150.0,
+    "breadth_mm": 22.0,
+    "height_mm": 50.0
+  },
+  "box18": {
+    "length_mm": 29.0,
+    "breadth_mm": 29.0,
+    "height_mm": 59.0
+  },
+  "box19": {
+    "length_mm": 29.0,
+    "breadth_mm": 29.0,
+    "height_mm": 59.0
+  },
+  "box20": {
+    "length_mm": 60.0,
+    "breadth_mm": 32.0,
+    "height_mm": 90.0
+  },
+  "box21": {
+    "length_mm": 33.0,
+    "breadth_mm": 33.0,
+    "height_mm": 65.0
+  },
+  "box22": {
+    "length_mm": 29.0,
+    "breadth_mm": 29.0,
+    "height_mm": 59.0
+  },
+  "box23": {
+    "length_mm": 54.0,
+    "breadth_mm": 28.0,
+    "height_mm": 88.0
+  },
+  "box24": {
+    "length_mm": 170.0,
+    "breadth_mm": 30.0,
+    "height_mm": 115.0
+  },
+  "box25": {
+    "length_mm": 170.0,
+    "breadth_mm": 30.0,
+    "height_mm": 115.0
+  },
+  "box26": {
+    "length_mm": 170.0,
+    "breadth_mm": 30.0,
+    "height_mm": 115.0
+  },
+  "box27": {
+    "length_mm": 170.0,
+    "breadth_mm": 30.0,
+    "height_mm": 115.0
+  },
+  "box28": {
+    "length_mm": 50.0,
+    "breadth_mm": 50.0,
+    "height_mm": 95.0
+  },
+  "box29": {
+    "length_mm": 85.0,
+    "breadth_mm": 45.0,
+    "height_mm": 100.0
+  },
+  "box30": {
+    "length_mm": 149.0,
+    "breadth_mm": 15.0,
+    "height_mm": 67.0
+  },
+  "box31": {
+    "length_mm": 140.0,
+    "breadth_mm": 27.0,
+    "height_mm": 86.0
+  },
+  "box32": {
+    "length_mm": 170.0,
+    "breadth_mm": 30.0,
+    "height_mm": 115.0
+  },
+  "box33": {
+    "length_mm": 170.0,
+    "breadth_mm": 30.0,
+    "height_mm": 115.0
+  },
+  "box34": {
+    "length_mm": 85.0,
+    "breadth_mm": 53.0,
+    "height_mm": 116.0
+  },
+  "box35": {
+    "length_mm": 35.0,
+    "breadth_mm": 35.0,
+    "height_mm": 65.0
+  },
+  "box36": {
+    "length_mm": 50.0,
+    "breadth_mm": 30.0,
+    "height_mm": 79.0
+  },
+  "box37": {
+    "length_mm": 118.0,
+    "breadth_mm": 24.0,
+    "height_mm": 113.0
+  },
+  "box38": {
+    "length_mm": 48.0,
+    "breadth_mm": 48.0,
+    "height_mm": 67.0
+  },
+  "box39": {
+    "length_mm": 130.0,
+    "breadth_mm": 30.0,
+    "height_mm": 50.0
+  },
+  "box40": {
+    "length_mm": 170.0,
+    "breadth_mm": 30.0,
+    "height_mm": 115.0
+  }
+}

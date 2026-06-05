@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>3D Box Viewer</title>
+
+  <!-- importmap (loads three + addons from CDN) -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+    }
+  }
+  </script>
+  <style>
+    body { 
+      margin: 0; 
+      background: #111; 
+      overflow: hidden; 
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; 
+    }
+    canvas { display: block; }
+
+    /* --- Collapsible Sidebar --- */
+    #sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 200px; /* Width of the sidebar */
+      height: 100%;
+      background: rgba(20, 20, 20, 0.95);
+      overflow-y: auto;
+      z-index: 25;
+      transform: translateX(-100%); /* Hidden by default */
+      transition: transform 0.3s ease-in-out;
+      padding-top: 50px; /* Space for controls */
+      box-sizing: border-box;
+    }
+    #sidebar.open {
+      transform: translateX(0); /* Visible */
+    }
+    #sidebarList div {
+      padding: 10px 15px;
+      cursor: pointer;
+      color: #ccc;
+      border-bottom: 1px solid #333;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+    #sidebarList div:hover {
+      background: #333;
+      color: #fff;
+    }
+    /* Style for the currently active box */
+    #sidebarList div.active-item {
+      background: #0d6efd;
+      color: white;
+      font-weight: bold;
+    }
+
+    /* --- Sidebar Toggle Button --- */
+    #sidebarToggle {
+      position: fixed;
+      left: 15px;
+      top: 10px;
+      z-index: 35; /* Above sidebar */
+      background: #222;
+      color: white;
+      border: 1px solid #444;
+      border-radius: 6px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    /* --- Top-Right Controls --- */
+    .right-controls { 
+      position: fixed; 
+      right: 12px; 
+      top: 10px; 
+      z-index: 20; 
+      display:flex; 
+      gap:8px; 
+    }
+    .right-controls button {
+      background: #222;
+      color: white;
+      border: 1px solid #444;
+      border-radius: 6px;
+      padding: 6px 10px;
+      cursor: pointer;
+      transition: background 0.15s;
+      user-select: none;
+    }
+    .right-controls button:hover { background: #333; }
+    .right-controls .play { background: #198754; border-color: #198754; }
+    .right-controls .pause { background: #dc3545; border-color: #dc3545; }
+
+    /* --- Progress Bar --- */
+    #progressContainer {
+      position:fixed;
+      left:0;
+      right:0;
+      bottom:0;
+      height:4px;
+      background:#333;
+      z-index:30;
+    }
+    #progressBar {
+      height:100%; 
+      width:0%; 
+      background:#0d6efd; /* Changed color */
+      transition: width 0.1s linear;
+    }
+    
+    /* --- Information Overlay --- */
+    #infoOverlay {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0, 0, 0, 0.7);
+      color: white;
+      padding: 8px 16px;
+      border-radius: 8px;
+      text-align: center;
+      z-index: 20;
+      font-size: 16px;
+      line-height: 1.4;
+      /* Start hidden, will be shown by JS */
+      display: none;  
+      display: none; /* Hidden by default */
+    }
+
+
+    /* --- Creator Information Overlay --- */
+    #Creator {
+      position: fixed;
+      bottom: 30px;
+      left: 80%;
+      /* transform: translateX(-50%); */
+      background: rgba(0, 0, 0, 0.7);
+      color: white;
+      padding: 8px 16px;
+      border-radius: 8px;
+      text-align: center;
+      z-index: 20;
+      font-size: 16px;
+      line-height: 1.4;
+      width: 200px;
+      height: auto;
+      /* Start hidden, will be shown by JS */
+      display: true;  
+      display: true; /* Hidden by default */
+    }
+
+    /* --- NEW: KPL Logo --- */
+    #logo {
+      position: fixed;
+      z-index: 50; /* Above other UI */
+
+      /* --- CUSTOMIZE HERE --- */
+      width: 200px;     /* Set the size of the logo */
+      bottom: 20px;     /* Distance from the bottom edge */
+      right: 20px;      /* Distance from the right edge */
+      /* -------------------- */
+
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+  <!-- play/pause controls -->
+  <div class="right-controls">
+    <button id="playBtn" class="play">Play</button>
+    <button id="pauseBtn" class="pause">Pause</button>
+    <button id="modeToggleBtn">Mode: Continuous</button>
+  </div>
+
+  <!-- Sidebar -->
+  <div id="sidebar">
+    <div id="sidebarList"></div>
+  </div>
+  <button id="sidebarToggle">☰</button>
+
+  <!-- Progress bar at bottom -->
+  <div id="progressContainer">
+    <div id="progressBar"></div>
+  </div>
+  
+  <!-- Info Overlay -->
+  <div id="infoOverlay"></div>
+
+  <!-- Loading Indicator -->
+  <div id="loadingIndicator">Loading...</div>
+
+
+
+  <div id="Creator">Made By: Jai Anmol Shori<br>Contact: <a href="mailto:jaianmol139@gmail.com">jaianmol139@gmail.com</a></div>
+
+  <!-- NEW: Logo Image -->
+  <!-- <img src="./kpl logo.png" alt="KPL Logo" id="logo" /> -->
+   
+
+  <script type="module" src="./main.js" defer></script>
+</body>
+</html>
+
